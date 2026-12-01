@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return linkPage === currentPage && (
             !linkHash ||
             linkHash === currentHash ||
-            (currentPage === "index.html" && !currentHash && linkHash === "home")
+            ((currentPage === "index.html" || currentPage === "index-en.html") && !currentHash && linkHash === "home")
         );
     };
 

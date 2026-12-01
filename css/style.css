@@ -59,6 +59,10 @@
             transform: translateY(-2px);
         }
 
+        .top-bar .social-btn:hover {
+            color: #fff;
+        }
+
         /* Custom Navbar */
         .navbar-custom {
             background-color: #ffffff;
@@ -1316,6 +1320,78 @@
 
         .home-navbar .dropdown-menu {
             min-width: 245px;
+        }
+
+        html[dir="ltr"] body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html[dir="ltr"] h1,
+        html[dir="ltr"] h2,
+        html[dir="ltr"] h3,
+        html[dir="ltr"] h4,
+        html[dir="ltr"] h5,
+        html[dir="ltr"] h6 {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html[dir="ltr"] .dropdown-menu {
+            text-align: left;
+        }
+
+        html[dir="ltr"] .dropdown-item:hover {
+            transform: translateX(4px);
+        }
+
+        html[dir="ltr"] .vm-card::before {
+            right: auto;
+            left: 0;
+        }
+
+        html[dir="ltr"] .experience-badge {
+            right: auto;
+            left: 25px;
+            border-right: 0;
+            border-left: 5px solid var(--accent-gold);
+        }
+
+        html[dir="ltr"] .leadership-blue-box {
+            border-right: 0;
+            border-left: 6px solid var(--accent-gold);
+        }
+
+        html[dir="ltr"] .home-navbar .hotac-main-navigation .nav-link i {
+            margin-left: 0;
+            margin-right: 0.4rem;
+        }
+
+        html[dir="ltr"] .home-navbar .dropdown-menu .dropdown-item i {
+            margin-left: 0;
+            margin-right: 0.45rem;
+        }
+
+        html[dir="ltr"] .social-btn {
+            margin-left: 0;
+            margin-right: 6px;
+        }
+
+        .language-nav-link {
+            border: 1px solid currentColor;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .social-btn.language-nav-link {
+            border-radius: 50%;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media (max-width: 575.98px) {
+            html[dir="ltr"] .container > .row.g-5 {
+                --bs-gutter-x: 1.5rem;
+            }
         }
 
         @media (max-width: 1199.98px) {
