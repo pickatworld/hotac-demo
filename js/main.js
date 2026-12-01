@@ -3,6 +3,45 @@ document.addEventListener("DOMContentLoaded", function () {
     var currentHash = window.location.hash.slice(1);
     var homeNav = document.querySelector(".home-navbar");
     var homeMenu = document.getElementById("navbarCollapse");
+    var languageLink = document.createElement("a");
+    var isEnglish = document.documentElement.lang === "en";
+    var languagePath = currentPage;
+    var languageList = document.querySelector(".navbar-nav");
+
+    if (isEnglish) {
+        languagePath = languagePath.replace(/-en\.html$/, ".html");
+        languageLink.href = languagePath + window.location.search + window.location.hash;
+        languageLink.lang = "ar";
+        languageLink.textContent = "عربي";
+        languageLink.setAttribute("aria-label", "View this page in Arabic");
+    } else {
+        languagePath = languagePath.replace(/\.html$/, "-en.html");
+        languageLink.href = languagePath + window.location.search + window.location.hash;
+        languageLink.lang = "en";
+        languageLink.textContent = "EN";
+        languageLink.setAttribute("aria-label", "View this page in English");
+    }
+
+    languageLink.className = "nav-link language-nav-link";
+    if (!document.querySelector(".language-nav-link")) {
+        if (languageList) {
+            var languageItem = document.createElement("li");
+            languageItem.className = "nav-item";
+            languageItem.appendChild(languageLink);
+            var contactLink = languageList.querySelector('a[href$="contact.html"], a[href$="contact-en.html"]');
+            if (contactLink && contactLink.parentElement) {
+                languageList.insertBefore(languageItem, contactLink.parentElement);
+            } else {
+                languageList.appendChild(languageItem);
+            }
+        } else {
+            var siteHeader = document.querySelector(".subsidiary-page-header .container");
+            if (siteHeader) {
+                languageLink.classList.add("btn", "btn-outline-navy");
+                siteHeader.appendChild(languageLink);
+            }
+        }
+    }
 
     var matchesCurrentPage = function (link) {
         var href = link.getAttribute("href") || "";
@@ -56,7 +95,9 @@ document.addEventListener("DOMContentLoaded", function () {
             event.preventDefault();
             var notice = form.querySelector("[data-form-notice]");
             if (notice) {
-                notice.textContent = "هذه واجهة تجريبية ولا يتم إرسال البيانات. للتواصل الفعلي، استخدم البريد الإلكتروني الموضح.";
+                notice.textContent = isEnglish
+                    ? "This is a demo form and your information has not been sent. Please use the email address shown to contact us."
+                    : "هذه واجهة تجريبية ولا يتم إرسال البيانات. للتواصل الفعلي، استخدم البريد الإلكتروني الموضح.";
             }
         });
     });

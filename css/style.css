@@ -1343,6 +1343,27 @@
             transform: translateX(4px);
         }
 
+        html[dir="ltr"] .home-navbar > .container-fluid {
+            flex-direction: row-reverse;
+            justify-content: space-between;
+        }
+
+        html[dir="ltr"] .home-navbar .navbar-collapse {
+            justify-content: flex-start;
+        }
+
+        html[dir="ltr"] .home-navbar .hotac-main-navigation {
+            justify-content: flex-start;
+            margin-right: auto !important;
+            margin-left: 0 !important;
+        }
+
+        @media (min-width: 1200px) {
+            html[dir="ltr"] .home-navbar .hotac-main-navigation {
+                flex-direction: row-reverse;
+            }
+        }
+
         html[dir="ltr"] .vm-card::before {
             right: auto;
             left: 0;
@@ -1395,6 +1416,11 @@
         }
 
         @media (max-width: 1199.98px) {
+            html[dir="ltr"] .home-navbar .navbar-toggler {
+                margin-right: auto;
+                margin-left: 0;
+            }
+
             .home-navbar {
                 top: 0;
             }

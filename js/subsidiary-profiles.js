@@ -14,8 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ["صافي الأرباح / الخسائر", "35,940", "145,591", "100,304"],
                 ["صافي حقوق الملكية", "170,333", "238,706", "338,804"],
                 ["عدد العاملين", "192", "162", "150"]
-            ],
-            document: "الشركة التجارية للأخشاب فاباس.docx"
+            ]
         },
         mamoura: {
             name: "شركة المعمورة للتعمير والتنمية السياحية",
@@ -31,8 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ["صافي الأرباح / الخسائر", "83,813", "113,403", "153,370"],
                 ["صافي حقوق الملكية", "294,470", "316,767", "554,318"],
                 ["عدد العاملين", "1,091", "1,058", "1,006"]
-            ],
-            document: "شركة المعمورة.docx"
+            ]
         },
         egoth: {
             name: "الشركة المصرية العامة للسياحة والفنادق (إيجوث)",
@@ -49,8 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ["صافي الأرباح / الخسائر", "1,811,600", "2,179,259", "2,713,828"],
                 ["صافي حقوق الملكية", "3,865,947", "4,368,030", "5,924,207"],
                 ["عدد العاملين", "1,254", "1,205", "1,085"]
-            ],
-            document: "شركة ايجوث.docx"
+            ]
         },
         manufactures: {
             name: "شركة صيدناوي وبيع المصنوعات",
@@ -67,8 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ["صافي الأرباح / الخسائر", "16,299", "22,770", "10,629"],
                 ["صافي حقوق الملكية", "(30,894)", "(7,294)", "79,776"],
                 ["عدد العاملين", "1,479", "1,299", "1,090"]
-            ],
-            document: "شركة بيع المصنوعات المصرية.docx"
+            ]
         },
         fashion: {
             name: "شركة بيوت الأزياء الراقية (هانو – بنزايون)",
@@ -85,8 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ["صافي الأرباح / الخسائر", "24,784", "8,515", "9,829"],
                 ["صافي حقوق الملكية", "69,479", "76,232", "127,748"],
                 ["عدد العاملين", "1,479", "1,373", "1,308"]
-            ],
-            document: "شركة بيوت الأزياء الراقية.docx"
+            ]
         },
         "omar-effendi": {
             name: "شركة عمر أفندي",
@@ -103,8 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ["صافي الأرباح / الخسائر", "(52,755)", "89,089", "8,270"],
                 ["صافي حقوق الملكية", "(556,021)", "(466,932)", "(408,010)"],
                 ["رأس المال العامل", "(582,716)", "(490,923)", "(449,727)"]
-            ],
-            document: "شركة عمر أفندى.docx"
+            ]
         },
         "misr-tourism": {
             name: "شركة مصر للسياحة",
@@ -121,8 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ["صافي الأرباح / الخسائر", "80,808", "125,829", "145,975"],
                 ["صافي حقوق الملكية", "129,181", "248,434", "313,679"],
                 ["عدد العاملين", "1,720", "1,770", "1,770"]
-            ],
-            document: "شركة مصر للسياحة.docx"
+            ]
         },
         "sound-light": {
             name: "شركة مصر للصوت والضوء والتنمية السياحية",
@@ -139,8 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ["صافي الأرباح / الخسائر", "43,226", "50,955", "55,888"],
                 ["صافي حقوق الملكية", "55,460", "90,357", "236,123"],
                 ["عدد العاملين", "399", "380", "غير متاح"]
-            ],
-            document: "شركة مصر للصوت والضوء والتنمية السياحية.docx"
+            ]
         },
         "misr-hotels": {
             name: "شركة مصر للفنادق",
@@ -157,9 +149,124 @@ document.addEventListener("DOMContentLoaded", function () {
                 ["صافي الأرباح / الخسائر", "819,760", "1,454,240", "1,389,393"],
                 ["صافي حقوق الملكية", "1,058,077", "1,971,792", "2,751,570"],
                 ["عدد العاملين", "87", "87", "87"]
-            ],
-            document: "مصر للفنادق.docx"
+            ]
         }
+    };
+
+    var englishProfiles = {
+        fabas: {
+            name: "FAPAS Timber Trading Company",
+            overview: "An Egyptian joint-stock company engaged in timber trading and wood products, as well as storage, equipment rental and real estate investment.",
+            ownership: "100% owned by HOTAC",
+            capital: "EGP 57.5 million",
+            activity: "Timber importing and trading, wood products manufacturing, storage and equipment rental, building materials and contracting, and real estate investment.",
+            facts: ["Authorized capital: EGP 100 million", "Shares: 11.5 million", "Par value per share: EGP 5"]
+        },
+        mamoura: {
+            name: "Mamoura for Development and Tourism Development",
+            overview: "Develops and services land, and establishes, operates and manages tourism projects.",
+            ownership: "100% owned by HOTAC",
+            capital: "EGP 250 million",
+            activity: "Acquiring and servicing land, disposing of land, leasing and investing in agricultural land, and developing tourism and real estate projects."
+        },
+        egoth: {
+            name: "Egyptian General Company for Tourism and Hotels (EGOTH)",
+            overview: "Owns hotels and tourism land across several governorates and invests in tourism, hotel and marina development companies.",
+            ownership: "100% owned by HOTAC",
+            capital: "EGP 3 billion",
+            established: "14 March 1976",
+            activity: "Developing tourism areas; establishing and managing hotels and tourism facilities; operating marinas; hotel training; and organizing trips and tourism services.",
+            assets: ["Continental Hotel", "Cleopatra Hotel", "Retac Nefertari Abu Simbel", "Retac Qunay Dahab", "Steigenberger El Lessan Hotel"]
+        },
+        manufactures: {
+            name: "Sidnawi and Egyptian Manufactures Company",
+            overview: "Established in 1932, the company trades in consumer goods, fabrics, furnishings and other products through branches and warehouses across Egypt.",
+            ownership: "100% owned by HOTAC",
+            capital: "EGP 143.475 million",
+            established: "1932",
+            activity: "Trading in clothing, fabrics, furnishings, household goods, appliances and furniture; operating branches; and participating in sales, marketing and real estate investment.",
+            facts: ["206 branches according to the company profile"]
+        },
+        fashion: {
+            name: "Haute Couture Houses Company (HANO and Benzion)",
+            overview: "Established in 1968, this commercial and industrial company trades in clothing, fabrics, household goods and furniture, and manufactures wooden furniture.",
+            ownership: "Wholly owned by HOTAC",
+            capital: "EGP 107 million",
+            established: "1968",
+            activity: "Trading in fabrics, ready-to-wear clothing, household goods, durable goods and furniture, and manufacturing wooden furniture.",
+            facts: ["58 branches and 13 warehouses according to the company profile"]
+        },
+        "omar-effendi": {
+            name: "Omar Effendi Company",
+            overview: "An Egyptian retail chain established in 1856, operating stores and warehouses across the country.",
+            ownership: "100% owned by HOTAC",
+            capital: "EGP 100 million",
+            established: "1856",
+            activity: "Retailing clothing, footwear, leather goods, household and food products, and other merchandise.",
+            facts: ["82 branches and 68 warehouses according to the company profile"]
+        },
+        "misr-tourism": {
+            name: "Misr Tourism Company",
+            overview: "Established in 1934, the company provides travel, tourism, transport and hospitality services, and owns hotels and floating restaurants while investing in joint ventures.",
+            ownership: "99.85%, according to the ownership data in the company profile",
+            capital: "EGP 125.765 million",
+            established: "1934",
+            activity: "Organizing trips; travel and transport services; establishing and managing hotels and resorts; operating marinas; and providing tourism agency and related services.",
+            assets: ["Romance Hotel, Alexandria", "Port Said Hotel", "Onyx, Topaz and Turquoise floating restaurants", "Naguib Mahfouz Restaurant and Café"]
+        },
+        "sound-light": {
+            name: "Misr Sound and Light and Tourism Development Company",
+            overview: "Established in 1980 to present sound and light shows and deliver lighting projects and tourism services at archaeological sites.",
+            ownership: "100% owned by HOTAC",
+            capital: "EGP 54 million",
+            established: "1980",
+            activity: "Managing and operating sound and light shows at archaeological sites, and developing tourism projects and related services.",
+            assets: ["Giza Pyramids", "Karnak Temple, Luxor", "Philae, Abu Simbel and Edfu temples, Aswan"]
+        },
+        "misr-hotels": {
+            name: "Misr Hotels Company",
+            overview: "Operating in tourism and hospitality since 1955, the company owns The Nile Ritz-Carlton and Safir Dahab Resort and invests in joint ventures.",
+            ownership: "50.696% owned by HOTAC",
+            capital: "EGP 396 million",
+            established: "1955",
+            activity: "Establishing, acquiring and managing hotels, resorts and restaurants, and developing tourism and urban projects.",
+            assets: ["The Nile Ritz-Carlton, Cairo", "Safir Dahab Resort"]
+        }
+    };
+
+    var isEnglish = document.documentElement.lang === "en";
+    var labels = isEnglish ? {
+        ownership: "Ownership",
+        capital: "Capital",
+        established: "Established",
+        notSpecified: "Not specified in the company profile",
+        activity: "Main Activity",
+        assets: "Featured Assets and Locations",
+        facts: "Additional Information",
+        financial: "Selected Financial Indicators",
+        note: "Financial figures are in EGP thousands, as stated in the company profile.",
+        indicator: "Indicator",
+        notFound: "The requested company data could not be found.",
+        metrics: {
+            "إيرادات النشاط الجاري": "Operating Revenue",
+            "صافي الأرباح / الخسائر": "Net Profit / Loss",
+            "صافي حقوق الملكية": "Net Equity",
+            "عدد العاملين": "Employees",
+            "رأس المال العامل": "Working Capital"
+        }
+    } : {
+        ownership: "الملكية",
+        capital: "رأس المال",
+        established: "تاريخ التأسيس",
+        notSpecified: "غير موضح في الملف",
+        activity: "النشاط الرئيسي",
+        assets: "أبرز الأصول والمواقع",
+        facts: "معلومات إضافية",
+        financial: "مؤشرات مالية مختارة",
+        note: "القيم المالية بالألف جنيه، كما وردت في الملف التعريفي.",
+        indicator: "المؤشر",
+        notFound: "تعذر العثور على بيانات الشركة المطلوبة.",
+        metrics: {}
     };
 
     var profilesContainer = document.querySelector("[data-company-profile]");
@@ -169,8 +276,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var profile = profiles[profilesContainer.getAttribute("data-company-profile")];
     if (!profile) {
-        profilesContainer.textContent = "تعذر العثور على بيانات الشركة المطلوبة.";
+        profilesContainer.textContent = labels.notFound;
         return;
+    }
+
+    if (isEnglish) {
+        var translatedProfile = englishProfiles[profilesContainer.getAttribute("data-company-profile")];
+        Object.keys(translatedProfile).forEach(function (key) {
+            profile[key] = translatedProfile[key];
+        });
     }
 
     document.title = profile.name + " | HOTAC";
@@ -195,9 +309,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var facts = createElement("div", "subsidiary-facts");
     [
-        ["الملكية", profile.ownership],
-        ["رأس المال", profile.capital],
-        ["تاريخ التأسيس", profile.established || "غير موضح في الملف"]
+        [labels.ownership, profile.ownership],
+        [labels.capital, profile.capital],
+        [labels.established, profile.established || labels.notSpecified]
     ].forEach(function (fact) {
         var item = createElement("article", "subsidiary-fact");
         item.appendChild(createElement("span", "", fact[0]));
@@ -207,13 +321,13 @@ document.addEventListener("DOMContentLoaded", function () {
     profilesContainer.appendChild(facts);
 
     var activity = createElement("section", "subsidiary-info-card");
-    activity.appendChild(createElement("h2", "", "النشاط الرئيسي"));
+    activity.appendChild(createElement("h2", "", labels.activity));
     activity.appendChild(createElement("p", "", profile.activity));
     profilesContainer.appendChild(activity);
 
     if (profile.assets && profile.assets.length) {
         var assets = createElement("section", "subsidiary-info-card");
-        assets.appendChild(createElement("h2", "", "أبرز الأصول والمواقع"));
+        assets.appendChild(createElement("h2", "", labels.assets));
         var assetList = createElement("ul", "subsidiary-asset-list");
         profile.assets.forEach(function (asset) {
             assetList.appendChild(createElement("li", "", asset));
@@ -224,7 +338,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (profile.facts && profile.facts.length) {
         var additionalFacts = createElement("section", "subsidiary-info-card");
-        additionalFacts.appendChild(createElement("h2", "", "معلومات إضافية"));
+        additionalFacts.appendChild(createElement("h2", "", labels.facts));
         var factsList = createElement("ul", "subsidiary-asset-list");
         profile.facts.forEach(function (fact) {
             factsList.appendChild(createElement("li", "", fact));
@@ -234,13 +348,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     var financial = createElement("section", "subsidiary-info-card");
-    financial.appendChild(createElement("h2", "", "مؤشرات مالية مختارة"));
-    financial.appendChild(createElement("p", "subsidiary-data-note", "القيم المالية بالألف جنيه، كما وردت في الملف التعريفي."));
+    financial.appendChild(createElement("h2", "", labels.financial));
+    financial.appendChild(createElement("p", "subsidiary-data-note", labels.note));
     var tableWrap = createElement("div", "table-responsive");
     var table = createElement("table", "table table-striped subsidiary-financial-table");
     var tableHead = createElement("thead", "");
     var headerRow = createElement("tr", "");
-    ["المؤشر"].concat(profile.years).forEach(function (heading) {
+    [labels.indicator].concat(profile.years).forEach(function (heading) {
         headerRow.appendChild(createElement("th", "", heading));
     });
     tableHead.appendChild(headerRow);
@@ -249,6 +363,9 @@ document.addEventListener("DOMContentLoaded", function () {
     profile.metrics.forEach(function (metric) {
         var row = createElement("tr", "");
         metric.forEach(function (value, index) {
+            if (index === 0 && isEnglish) {
+                value = labels.metrics[value] || value;
+            }
             row.appendChild(createElement(index === 0 ? "th" : "td", "", value));
         });
         tableBody.appendChild(row);
@@ -258,10 +375,4 @@ document.addEventListener("DOMContentLoaded", function () {
     financial.appendChild(tableWrap);
     profilesContainer.appendChild(financial);
 
-    var source = document.createElement("a");
-    source.className = "btn btn-gold subsidiary-source-link";
-    source.href = "../data-hotac/الشركات التابعة/" + profile.document;
-    source.setAttribute("download", "");
-    source.textContent = "تحميل الملف التعريفي الكامل";
-    profilesContainer.appendChild(source);
 });

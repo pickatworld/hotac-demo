@@ -1,13 +1,45 @@
-<?php $hotac_options = hotac_get_theme_options(); ?>
+<?php
+$hotac_options = hotac_get_theme_options();
+$hotac_is_english = isset($_GET['lang']) && 'en' === sanitize_key(wp_unslash($_GET['lang']));
+$hotac_language_url = $hotac_is_english ? remove_query_arg('lang') : add_query_arg('lang', 'en');
+$hotac_home_url = $hotac_is_english ? add_query_arg('lang', 'en', home_url('/')) : home_url('/');
+$hotac_assets_url = $hotac_is_english ? $hotac_home_url . '#assets' : home_url('/#assets');
+ob_start();
+?>
 <!doctype html>
-<html <?php language_attributes(); ?>>
+<html <?php if ($hotac_is_english) : ?>lang="en" dir="ltr"<?php else : language_attributes(); endif; ?>>
 <head>
     <meta charset="<?php bloginfo( 'charset' ); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="الموقع الرسمي للشركة القابضة للسياحة والفنادق (HOTAC) - إحدى شركات وزارة قطاع الأعمال العام في مصر">
+    <meta name="description" content="<?php echo esc_attr($hotac_is_english ? 'Official website of the Holding Company for Tourism and Hotels (HOTAC), a public business sector company in Egypt.' : 'الموقع الرسمي للشركة القابضة للسياحة والفنادق (HOTAC) - إحدى شركات وزارة قطاع الأعمال العام في مصر'); ?>">
     <?php wp_head(); ?>
+    <?php if ($hotac_is_english) : ?>
+        <style>
+            html[lang="en"] body { direction: ltr; font-family: Arial, Helvetica, sans-serif; }
+            html[lang="en"] .navbar-custom { direction: ltr; }
+            html[lang="en"] .navbar-custom > .container-fluid { flex-direction: row; }
+            html[lang="en"] .navbar-collapse { direction: ltr; }
+            html[lang="en"] .hotac-main-navigation { margin-right: 0 !important; margin-left: auto !important; }
+            html[lang="en"] .text-center { text-align: center !important; }
+            html[lang="en"] .text-start { text-align: left !important; }
+            html[lang="en"] .text-end { text-align: right !important; }
+            html[lang="en"] .text-md-start,
+            html[lang="en"] .text-sm-start { text-align: left !important; }
+            html[lang="en"] .text-md-end,
+            html[lang="en"] .text-sm-end { text-align: right !important; }
+            html[lang="en"] .dropdown-menu { text-align: left; }
+            html[lang="en"] .ms-1 { margin-right: 0 !important; margin-left: .25rem !important; }
+            html[lang="en"] .ms-2 { margin-right: 0 !important; margin-left: .5rem !important; }
+            html[lang="en"] .ms-3 { margin-right: 0 !important; margin-left: 1rem !important; }
+            html[lang="en"] .me-1 { margin-left: 0 !important; margin-right: .25rem !important; }
+            html[lang="en"] .me-2 { margin-left: 0 !important; margin-right: .5rem !important; }
+            html[lang="en"] .me-3 { margin-left: 0 !important; margin-right: 1rem !important; }
+            html[lang="en"] .leadership-blue-box { border-right: 0; border-left: 6px solid var(--accent-gold); }
+            html[lang="en"] .experience-badge { right: auto; left: 25px; border-right: 0; border-left: 5px solid var(--accent-gold); }
+        </style>
+    <?php endif; ?>
 </head>
-<body <?php body_class(); ?>>
+<body <?php body_class($hotac_is_english ? 'is-english' : ''); ?>>
 <?php wp_body_open(); ?>
 
 <!-- Top Bar Start -->
@@ -21,12 +53,13 @@
                         <span><i class="fa fa-building text-warning me-2"></i> إحدى شركات وزارة قطاع الأعمال العام</span>
                     </div>
                 </div>
-                <div class="col-md-4 text-start">
+                <div class="col-md-4 <?php echo $hotac_is_english ? 'text-end' : 'text-start'; ?>">
                     <div class="d-inline-flex align-items-center gap-2">
                         <?php if ($hotac_options['facebook_url']) : ?><a class="social-btn" href="<?php echo esc_url($hotac_options['facebook_url']); ?>" title="فيسبوك" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a><?php endif; ?>
                         <?php if ($hotac_options['youtube_url']) : ?><a class="social-btn" href="<?php echo esc_url($hotac_options['youtube_url']); ?>" title="يوتيوب" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a><?php endif; ?>
                         <?php if ($hotac_options['x_url']) : ?><a class="social-btn" href="<?php echo esc_url($hotac_options['x_url']); ?>" title="X" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a><?php endif; ?>
                         <?php if ($hotac_options['linkedin_url']) : ?><a class="social-btn" href="<?php echo esc_url($hotac_options['linkedin_url']); ?>" title="لينكد إن" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a><?php endif; ?>
+                        <a class="social-btn language-nav-link" href="<?php echo esc_url($hotac_language_url); ?>" lang="<?php echo $hotac_is_english ? 'ar' : 'en'; ?>" aria-label="<?php echo esc_attr($hotac_is_english ? 'View the homepage in Arabic' : 'عرض الصفحة الرئيسية باللغة الإنجليزية'); ?>"><?php echo $hotac_is_english ? 'عربي' : 'EN'; ?></a>
                         <span class="text-white-50 mx-2">|</span>
                     </div>
                 </div>
@@ -38,7 +71,7 @@
     <!-- Navbar Start -->
     <nav class="navbar navbar-expand-lg navbar-custom" id="hotacNavbar">
         <div class="container-fluid px-lg-4">
-            <a href="<?php echo esc_url(home_url('/#home')); ?>" class="navbar-brand-box">
+            <a href="<?php echo esc_url($hotac_home_url . '#home'); ?>" class="navbar-brand-box">
                 <img src="<?php echo esc_url($hotac_options['logo_url']); ?>" alt="HOTAC Logo">
                 <div>
                     <h4 class="m-0 font-bold" style="font-size: 1.2rem; letter-spacing: 0.5px;">HOTAC</h4>
@@ -62,9 +95,10 @@
                 ));
                 ?>
                 <div class="ms-lg-3 mt-3 mt-lg-0">
-                    <a href="<?php echo esc_url(home_url('/#assets')); ?>" class="btn btn-gold py-2 px-3 text-nowrap" style="font-size: 0.88rem;">
+                    <a href="<?php echo esc_url($hotac_assets_url); ?>" class="btn btn-gold py-2 px-3 text-nowrap" style="font-size: 0.88rem;">
                         <i class="fa fa-handshake ms-1"></i> بوابة الاستثمار
                     </a>
+                    <a href="<?php echo esc_url($hotac_language_url); ?>" class="btn btn-outline-navy py-2 px-3 mt-2 mt-lg-0 d-lg-none" lang="<?php echo $hotac_is_english ? 'ar' : 'en'; ?>" aria-label="<?php echo esc_attr($hotac_is_english ? 'View the homepage in Arabic' : 'عرض الصفحة الرئيسية باللغة الإنجليزية'); ?>"><?php echo $hotac_is_english ? 'عربي' : 'EN'; ?></a>
                 </div>
             </div>
         </div>
@@ -624,7 +658,7 @@
                                         <option selected>فرص استثمارية</option>
                                         <option>حجز واستعلام فندقي</option>
                                         <option>الشركات التابعة</option>
-                                        <option>عام</option>
+                                        <option><?php echo $hotac_is_english ? 'General' : 'عام'; ?></option>
                                     </select>
                                 </div>
                                 <div class="col-12">
@@ -716,5 +750,156 @@
     <!-- Footer End -->
 
 <?php wp_footer(); ?>
+<?php
+$hotac_markup = ob_get_clean();
+if ($hotac_is_english) {
+    $hotac_translations = array(
+        'الموقع الرسمي للشركة القابضة للسياحة والفنادق (HOTAC) - إحدى شركات وزارة قطاع الأعمال العام في مصر' => 'Official website of the Holding Company for Tourism and Hotels (HOTAC), a public business sector company in Egypt.',
+        'تقوم الشركة القابضة للسياحة والفنادق (HOTAC) بتعزيز القيمة المضافة للأصول الفندقية والسياحية، مع إدارة وتطوير أعرق المعالم والفنادق المصرية التاريخية بالتعاون مع أرقى شركات الإدارة العالمية.' => 'The Holding Company for Tourism and Hotels (HOTAC) enhances the value of tourism and hospitality assets and develops Egypt’s historic landmarks and hotels in partnership with leading international operators.',
+        'الشركة القابضة للسياحة والفنادق هي شركة قابضة مساهمة مصرية تأسست طبقاً لأحكام قانون شركات قطاع الأعمال العام رقم 203 لسنة 1991 وتعد إحدى ركائز الاستثمار التابعة لوزارة قطاع الأعمال العام.' => 'The Holding Company for Tourism and Hotels is an Egyptian joint-stock holding company established under Public Business Sector Companies Law No. 203 of 1991 and is a key investment arm of the Ministry of Public Business Sector.',
+        'يقوم غرض الشركة — وفقاً لنظامها الأساسي — على المشاركة في تنمية الاقتصاد القومي من خلال إدارة وتطوير محفظة استثمارية فريدة تضم 9 شركات تابعة تتنوع أنشطتها بين الفنادق التراثية والحديثة، البرامج السياحية والنقل، العروض الثقافية (الصوت والضوء)، التعمير والتنمية العقارية، والتجارة الداخلية.' => 'Under its articles of association, the company contributes to national economic development by managing and growing a distinctive portfolio of nine subsidiaries. Their activities span heritage and modern hotels, tourism programs and transport, cultural sound and light shows, construction and real estate development, and retail.',
+        'نضع خريطة عمل متكاملة للارتقاء بقطاع السياحة والفنادق وتعظيم الموارد القومية' => 'We pursue an integrated plan to advance tourism and hospitality and maximize national resources.',
+        '"أن نكون المجموعة القابضة الرائدة إقليمياً والدولية في إدارة وتطوير الاستثمار الفندقي والسياحي والتراثي، وتقديم نموذج مصري عالمي يجمع بين عراقة التراث التاريخي وأحدث معايير الضيافة والخدمات المستدامة."' => '"To become a leading regional and international holding company in hotel, tourism and heritage investment, presenting a world-class Egyptian model that combines historic heritage with modern hospitality standards and sustainable services."',
+        '"تعظيم العائد على أصول الدولة السياحية والعقارية، وتطوير المنشآت الفندقية والتاريخية بالشراكة مع كبرى الكيانات المحلية والعالمية، وتأهيل الكوادر البشرية الوطنية لتقديم خدمات استثنائية تدعم الاقتصاد القومي."' => '"To maximize returns on the state’s tourism and real estate assets, develop hotel and historic properties with leading local and international partners, and prepare national talent to deliver exceptional services that support the economy."',
+        '"نرحب بجميع زوار موقع الشركة القابضة للسياحة والفنادق. نلتزم بمواصلة مسيرة التطوير والتحديث لكافة الأصول المملوكة للقابضة وشركاتها التابعة، والعمل على فتح آفاق جديدة للاستثمار الشفاف والشراكة الاستراتيجية مع القطاع الخاص للارتقاء بمكانة مصر السياحية عالمياً."' => '"We welcome all visitors to the Holding Company for Tourism and Hotels website. We are committed to continuing the development and modernization of our assets and subsidiaries, and to opening new horizons for transparent investment and strategic private-sector partnerships that strengthen Egypt’s global tourism standing."',
+        'الشركة القابضة للسياحة والفنادق (HOTAC)' => 'The Holding Company for Tourism and Hotels (HOTAC)',
+        'الشركة القابضة للسياحة والفنادق' => 'The Holding Company for Tourism and Hotels',
+        'إحدى شركات وزارة قطاع الأعمال العام' => 'A public business sector company',
+        'إحدى شركات وزارة قطاع الأعمال العام الرائدة في تطوير وإدارة الأصول الفندقية والسياحية والتراثية والتجارية في جمهورية مصر العربية.' => 'A leading public business sector company developing and managing hotel, tourism, heritage and commercial assets across Egypt.',
+        'تضم الشركة القابضة 9 شركات مساهمة تابعة تعمل في قطاعات متنوعة ومتكاملة' => 'The holding company has nine subsidiaries operating across diverse and complementary sectors.',
+        'الشركة المصرية للأجهزة السياحية والفندقية، تمتلك أعرق الفنادق المصرية التاريخية والحديثة والمعاهد الفندقية.' => 'Owns and develops historic and modern Egyptian hotels, tourism facilities and hotel institutes.',
+        'أعرق شركة سياحة في الشرق الأوسط تقدم خدمات البرامج السياحية، النقل السياحي، والفنادق والمطاعم العائمة.' => 'One of the Middle East’s longest-established tourism companies, providing tour programs, tourism transport, hotels and floating restaurants.',
+        'تمتلك مجموعة متميزة من الفنادق مثل النيل ريتز كارلتون ودهب سويس إن وغيرها من الفنادق الراقية.' => 'Owns a distinguished portfolio of hotels, including The Nile Ritz-Carlton and Safir Dahab Resort.',
+        'متخصصة في التنمية السياحية والعقارية وإدارة وتطوير منطقة المعمورة الشاطئية بالإسكندرية.' => 'Specializes in tourism and real estate development and manages and develops the Mamoura beach area in Alexandria.',
+        'تنظيم العروض الصوتية والضوئية بالمناطق الأثرية (الأهرامات، الكرنك، فيلة، أبو سمبل) والإنتاج السينمائي.' => 'Presents sound and light shows at archaeological sites, including the Pyramids, Karnak, Philae and Abu Simbel, and produces films.',
+        'شركة بيوت الأزياء الراقية، تمتلك سلسلة من الفروع التجارية ذات الأصول العقارية المتميزة بجمهورية مصر العربية.' => 'A fashion retail company with a chain of branches and distinguished real estate assets across Egypt.',
+        'شركة تجارية تاريخية تمتلك شبكة واسعة من الفروع التجارية والمنافذ بمختلف المحافظات.' => 'A historic retail company with a wide network of branches and outlets across Egypt.',
+        'متخصصة في الاستيراد والتجارة في مستلزمات الأخشاب والتجهيزات والمستودعات التجارية.' => 'Specializes in timber imports and trading, timber supplies, equipment and commercial warehousing.',
+        'إحدى أعرق السلاسل التجارية في مصر التي خضعت للتطوير وإعادة الهيكلة والتحديث.' => 'One of Egypt’s oldest retail chains, currently undergoing development, restructuring and modernization.',
+        'يسعد فريق التواصل بالقابضة الإجابة على كافة التساؤلات المتعلقة بالاستثمار والشراكات والخدمات الفندقية.' => 'Our team welcomes enquiries about investment, partnerships and hospitality services.',
+        'يسرنا استقبال استفساراتكم' => 'We Welcome Your Enquiries',
+        'بوابة الاستثمار' => 'Investment Portal',
+        'صرح الاستثمار السياحي والفندقي الأكبر في مصر' => 'Egypt’s leading tourism and hospitality investment group',
+        'ريادة الفندقة والخدمات السياحية وتطوير التراث المصري الأصيل' => 'Leading hospitality and tourism services while developing Egypt’s authentic heritage',
+        'اكتشف القابضة' => 'Discover HOTAC',
+        'الفرص الاستثمارية' => 'Investment Opportunities',
+        'عاماً من الريادة والاستثمار' => 'Years of leadership and investment',
+        'عن الشركة القابضة' => 'About the Holding Company',
+        'شراكات عالمية' => 'Global Partnerships',
+        'ماريوت، ريتز، أكور وشتاينبرجر' => 'Marriott, Ritz-Carlton, Accor and Steigenberger',
+        'أصول تاريخية' => 'Heritage Assets',
+        'حماية وتطوير أعرق الفنادق' => 'Preserving and developing historic hotels',
+        'التوجه الاستراتيجي' => 'Strategic Direction',
+        'رؤيتنا ورسالتنا وأهدافنا' => 'Our Vision, Mission and Goals',
+        'رؤيتنا (Our Vision)' => 'Our Vision',
+        'رسالتنا (Our Mission)' => 'Our Mission',
+        'قيمنا الجوهرية (Core Values)' => 'Our Core Values',
+        'الاستدامة' => 'Sustainability',
+        'الحفاظ على البيئة والأصول للأجيال القادمة' => 'Preserving the environment and assets for future generations',
+        'الأصالة والتراث' => 'Authenticity and Heritage',
+        'صون الهوية التاريخية والمعمارية المصرية' => 'Safeguarding Egypt’s historic and architectural identity',
+        'الجودة الشاملة' => 'Quality',
+        'تطبيق أعلى المعايير الفندقية الدولية' => 'Applying the highest international hospitality standards',
+        'الشفافية والحوكمة' => 'Transparency and Governance',
+        'الالتزام بالنزاهة والعدالة والاستثمار الشفاف' => 'Upholding integrity, fairness and transparent investment',
+        'الأهداف الاستراتيجية الأربعة' => 'Four Strategic Objectives',
+        'منتج سياحي متميز' => 'A Distinctive Tourism Product',
+        'تقديم خدمات ضيافة تضاهي المعايير العالمية وتوفر تجربة استثنائية لضيوف وزوار مصر من مختلف أنحاء العالم.' => 'Delivering world-class hospitality and exceptional experiences for visitors to Egypt from around the world.',
+        'إعادة تأهيل الأصول' => 'Asset Rehabilitation',
+        'التطوير المستمر للمنشآت الفندقية والسياحية وتحديث البنية التحتية مع الحفاظ على الهوية المعمارية والتاريخية.' => 'Continuously upgrading hotel and tourism facilities and infrastructure while preserving architectural and historic identity.',
+        'إدارة فندقية محترفة' => 'Professional Hotel Management',
+        'جذب كبرى شركات الإدارة الفندقية العالمية لضمان أعلى مستويات الكفاءة والربحية والإشغالات الفندقية.' => 'Attracting leading international hotel operators to deliver high efficiency, profitability and occupancy.',
+        'تنمية العنصر البشري' => 'Human Capital Development',
+        'الاهتمام بالتدريب المستمر للكوادر البشرية والفندقية وتطوير الكليات والمعاهد الفندقية التابعة للوصول للكفاءة العالية.' => 'Investing in ongoing staff training and developing affiliated hotel colleges and institutes to achieve high standards.',
+        'رؤية القيادة والتطوير' => 'Leadership and Development',
+        'كلمة إدارة الشركة القابضة' => 'A Message from HOTAC Management',
+        'أ. ماجد المنشاوي' => 'Majed El-Menshawy',
+        'رئيس مجلس الإدارة' => 'Chairman',
+        'أ. عمرو عطية' => 'Amr Attia',
+        'العضو المنتدب التنفيذي' => 'Executive Managing Director',
+        'فندقاً ومنشأة تاريخية وحديثة' => 'Hotels and historic and modern facilities',
+        'شركات تابعة مساهمة' => 'Subsidiaries',
+        'شراكة استثمارية دولية ومحلية' => 'International and local investment partnerships',
+        'كادر بشري وفندقي مدرب' => 'Trained tourism and hospitality professionals',
+        'محفظة الأصول الفريدة' => 'A Distinctive Asset Portfolio',
+        'أبرز أصول وفنادق القابضة' => 'Featured HOTAC Assets and Hotels',
+        'نمتلك نخبة من أرقى الفنادق التاريخية والعصرية والأصول الاستثمارية بجمهورية مصر العربية' => 'Our portfolio includes distinguished historic and contemporary hotels and investment assets across Egypt.',
+        'فنادق تاريخية' => 'Heritage Hotels',
+        'فنادق التراث العريق' => 'Hotels with a Rich Heritage',
+        'تضم فنادق مثل ماريوت القاهرة (قصر الجزيرة)، مينا هاوس، ونتر بالاس بالأقصر، وكتاراكت بأسوان ذات التاريخ المجيد.' => 'Including Cairo Marriott (Gezira Palace), Mena House, Winter Palace in Luxor and the historic Cataract Aswan.',
+        'التفاصيل والفرص' => 'Details and Opportunities',
+        'منتجعات حديثة' => 'Modern Resorts',
+        'المنتجعات والفنادق الساحلية' => 'Coastal Hotels and Resorts',
+        'فنادق ومنتجعات موزعة على البحر الأحمر، جنوب سيناء، والغردقة وشرم الشيخ ومرسى علم ومرسى مطروح والمعمورة.' => 'Hotels and resorts across the Red Sea, South Sinai, Hurghada, Sharm El Sheikh, Marsa Alam, Marsa Matrouh and Mamoura.',
+        'تنمية عقارية' => 'Real Estate Development',
+        'الأراضي والمشروعات العقارية' => 'Land and Real Estate Projects',
+        'مساحات وأراضٍ متميزة مخصصة للاستثمار والتطوير الفندقي والعقاري في أهم المواقع الحيوية في كافة المحافظات.' => 'Prime sites and land for hotel and real estate investment and development in key locations across Egypt.',
+        'منظومة القابضة' => 'The HOTAC Group',
+        'الشركات التابعة للقابضة' => 'HOTAC Subsidiaries',
+        'شركة إيجوث (EGOTH)' => 'EGOTH',
+        'شركة مصر للسياحة' => 'Misr Tourism',
+        'شركة مصر للفنادق' => 'Misr Hotels',
+        'المعمورة للتعمير والتنمية' => 'Mamoura for Development and Tourism Development',
+        'مصر للصوت والضوء والسينما' => 'Misr Sound and Light and Cinema',
+        'صيدناوي وشيكوريل' => 'Sidnawi and Chikorel',
+        'بيع المصنوعات المصرية' => 'Egyptian Manufactures',
+        'الشركة التجارية للأخشاب' => 'FAPAS Timber Trading',
+        'شركة عمر أفندي' => 'Omar Effendi',
+        'تواصل معنا' => 'Contact Us',
+        'يسعدنا استقبال استفساراتكم' => 'We Welcome Your Enquiries',
+        'المقر الرئيسي' => 'Head Office',
+        '4 شارع امريكا اللاتينية - جاردن سيتي - القاهرة - مصر' => '4 Latin America Street, Garden City, Cairo, Egypt',
+        'أرقام الهاتف' => 'Telephone',
+        'البريد الإلكتروني' => 'Email',
+        'أرسل رسالة مباشرة' => 'Send a Message',
+        'الاسم بالكامل' => 'Full Name',
+        'رقم الهاتف' => 'Phone Number',
+        'نوع الاستفسار' => 'Enquiry Type',
+        'فرص استثمارية' => 'Investment Opportunities',
+        'حجز واستعلام فندقي' => 'Hotel Booking and Information',
+        'الشركات التابعة' => 'Subsidiaries',
+        'نص الرسالة' => 'Message',
+        'إرسال الرسالة' => 'Send Message',
+        'روابط سريعة' => 'Quick Links',
+        'عن الشركة' => 'About',
+        'رؤيتنا ورسالتنا' => 'Our Vision and Mission',
+        'أصول الشركة' => 'Company Assets',
+        'اتصل بنا' => 'Contact Us',
+        'شركة المعمورة للتعمير' => 'Mamoura for Development',
+        'شركة مصر للصوت والضوء' => 'Misr Sound and Light',
+        'النشرة البريدية' => 'Newsletter',
+        'اشترك للحصول على آخر الأخبار وتحديثات الفرص الاستثمارية.' => 'Subscribe for company news and investment opportunity updates.',
+        'نلتزم بحماية خصوصية بياناتك' => 'We are committed to protecting your privacy.',
+        '© جميع الحقوق محفوظة - الشركة القابضة للسياحة والفنادق (HOTAC)' => '© All rights reserved - The Holding Company for Tourism and Hotels (HOTAC)',
+        'سياسة الخصوصية' => 'Privacy Policy',
+        'شروط الاستخدام' => 'Terms of Use',
+        'فيسبوك' => 'Facebook',
+        'يوتيوب' => 'YouTube',
+        'لينكد إن' => 'LinkedIn',
+        'فتح القائمة' => 'Open navigation menu',
+        'عرض الصفحة الرئيسية باللغة الإنجليزية' => 'View the homepage in English',
+        'صور الشركة' => 'Company images',
+        'الفنادق المصرية التراثية' => 'Egyptian heritage hotels',
+        'فنادق حديثة منتجعات' => 'Modern hotels and resorts',
+        'أراضي وعقارات' => 'Land and real estate',
+        'أدخل اسمك الكترونياً' => 'Enter your name',
+        'اكتب تفاصيل رسالتك هنا...' => 'Enter your message here...',
+        'بريدك الإلكتروني' => 'Your email address',
+        'الرئيسية' => 'Home',
+        'أصول الشركة' => 'Company Assets',
+        'فرص الاستثمار' => 'Investment Opportunities',
+        'الأخبار' => 'News',
+        'الشركات المشاركة' => 'Affiliates',
+        'الصورة 1' => 'Slide 1',
+        'الصورة 2' => 'Slide 2',
+        'الصورة 3' => 'Slide 3'
+    );
+    uksort($hotac_translations, function ($left, $right) {
+        return strlen($right) - strlen($left);
+    });
+    $hotac_markup = strtr($hotac_markup, $hotac_translations);
+}
+echo $hotac_markup;
+?>
 </body>
 </html>
